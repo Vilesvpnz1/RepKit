@@ -6,8 +6,8 @@ on:
     branches: [main]
 
 jobs:
-  build-ios:
-    runs-on: macos-14
+  build-ipa:
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -17,36 +17,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install and build web
+      - name: Install and build
         run: |
           npm install
           npm run build
-          rm -rf ios/RepKit/www
-          mkdir -p ios/RepKit/www
-          cp -R dist/. ios/RepKit/www/
-
-      - name: Build unsigned app
-        working-directory: ios
-        run: |
-          xcodebuild \
-            -project RepKit.xcodeproj \
-            -scheme RepKit \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGN_IDENTITY="" \
-            build
-
-      - name: Package IPA
-        working-directory: ios
-        run: |
-          mkdir -p Payload
-          APP_PATH=$(find build -name "RepKit.app" -type d | head -n 1)
-          echo "Using $APP_PATH"
-          cp -R "$APP_PATH" Payload/
-          zip -r ../RepKit.ipa Payload
+          node scripts/make-ipa.mjs
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
