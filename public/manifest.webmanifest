@@ -1,0 +1,16 @@
+{
+  "name": "RepKit",
+  "short_name": "RepKit",
+  "description": "Finds, brands, QC, tracker, size and haul tools",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0b",
+  "theme_color": "#0c0c0b",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
