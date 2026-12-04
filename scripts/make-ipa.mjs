@@ -12,9 +12,9 @@ const dist = join(root, 'dist')
 const outDir = join(root, 'out')
 const work = join(outDir, 'work')
 const shellZip = join(outDir, 'shell-device.zip')
-const appName = 'RepKit'
-const bundleId = 'com.repkit.app'
-const version = '1.0.0'
+const appName = 'rep shit'
+const bundleId = 'com.repshit.app'
+const version = '1.0.1'
 
 async function download(url, dest) {
   const res = await fetch(url)
@@ -72,16 +72,16 @@ async function main() {
   patchPlist(join(appPath, 'Info.plist'))
 
   // rename app folder for nicer sideload display
-  const renamed = join(work, 'RepKit.app')
+  const renamed = join(work, 'repshit.app')
   rmSync(renamed, { recursive: true, force: true })
   cpSync(appPath, renamed, { recursive: true })
   rmSync(appPath, { recursive: true, force: true })
 
   const payload = join(work, 'Payload')
   mkdirSync(payload, { recursive: true })
-  cpSync(renamed, join(payload, 'RepKit.app'), { recursive: true })
+  cpSync(renamed, join(payload, 'repshit.app'), { recursive: true })
 
-  const ipaPath = join(root, 'RepKit.ipa')
+  const ipaPath = join(root, 'repshit.ipa')
   rmSync(ipaPath, { force: true })
   const ipa = new AdmZip()
   ipa.addLocalFolder(payload, 'Payload')

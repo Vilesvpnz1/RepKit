@@ -1,11 +1,11 @@
 {
-  "name": "RepKit",
-  "short_name": "RepKit",
+  "name": "rep shit",
+  "short_name": "rep shit",
   "description": "Finds, brands, QC, tracker, size and haul tools",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c0c0b",
-  "theme_color": "#0c0c0b",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
   "icons": [
     {
       "src": "/apple-touch-icon.png",

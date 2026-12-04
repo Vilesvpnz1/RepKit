@@ -37,6 +37,7 @@ export type Item = {
   deal?: boolean
   winter?: boolean
   agent: string
+  img?: string
 }
 
 export const cats: Cat[] = [

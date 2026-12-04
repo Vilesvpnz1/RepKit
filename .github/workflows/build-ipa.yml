@@ -26,5 +26,5 @@ jobs:
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: RepKit-ipa
-          path: RepKit.ipa
+          name: repshit-ipa
+          path: repshit.ipa

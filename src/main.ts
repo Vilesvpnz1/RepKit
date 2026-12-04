@@ -11,6 +11,23 @@ import {
   type Cat,
   type Item,
 } from './data'
+import imgmap from './imgmap.json'
+
+const APP_NAME = 'rep shit'
+
+for (const item of items) {
+  const mapped = (imgmap as Record<string, string>)[item.id]
+  if (mapped) item.img = mapped
+}
+
+function itemImg(item: Item) {
+  return item.img || `https://agentlinks.de/categories/${item.cat === 'Tops' ? 'T-shirt' : item.cat === 'Hoodies' ? 'hoodie' : item.cat === 'Jackets' ? 'jacket' : item.cat === 'Shoes' ? 'shoes' : item.cat === 'Bags' ? 'bag' : item.cat === 'Accessories' || item.cat === 'Jewelry' || item.cat === 'Watches' || item.cat === 'Perfumes' || item.cat === 'Moissanite' ? 'accessories' : item.cat === 'Tech' || item.cat === 'Home' ? 'electronics' : item.cat === 'Pants' || item.cat === 'Jeans' || item.cat === 'Shorts' || item.cat === 'Sweatpants' ? 'pants' : 'hoodie'}.svg`
+}
+
+function brandThumb(brandId: string) {
+  const hit = items.find((i) => i.brand === brandId && i.img)
+  return hit?.img || ''
+}
 
 type Tab = 'home' | 'brands' | 'finds' | 'tools' | 'more'
 
@@ -27,17 +44,6 @@ const state = {
   tool: null as string | null,
   feeTypes: new Set<string>(),
 }
-
-const colors = [
-  '#2b2a18',
-  '#1d2430',
-  '#2a1c1a',
-  '#1a2a22',
-  '#262018',
-  '#201828',
-  '#182428',
-  '#2a2418',
-]
 
 function money(n: number) {
   return `$${n.toFixed(2)}`
@@ -89,13 +95,14 @@ function filteredBrands() {
   return list.sort((a, b) => a.name.localeCompare(b.name))
 }
 
-function productCard(item: Item, wide = false) {
-  const c = colors[item.name.length % colors.length]
+function productCard(item: Item, _wide = false) {
   const wishOn = state.wish.has(item.id) ? 'on' : ''
+  const src = itemImg(item)
   return `
-    <button class="product-card" data-open="${item.id}" style="${wide ? '' : ''}">
-      <div class="swatch" style="--c:${c}">
+    <button class="product-card" data-open="${item.id}">
+      <div class="thumb">
         ${item.deal ? '<span class="tag">DEAL</span>' : item.batch ? `<span class="tag">${item.batch}</span>` : ''}
+        <img src="${src}" alt="" loading="lazy" referrerpolicy="no-referrer" />
       </div>
       <div class="body">
         <div class="muted">${brandName(item.brand)} · ${item.cat}</div>
@@ -130,7 +137,7 @@ function homeView() {
   const topBrands = brands.filter((b) => b.tag === 'main').slice(0, 14)
   return `
     <section class="hero">
-      <div class="hero-kicker">RepKit</div>
+      <div class="hero-kicker">${APP_NAME}</div>
       <h1>Finds. QC. Ship.</h1>
       <p>Catalog, brands, size fits, link convert, and haul tools in one place.</p>
       <div class="cta-row">
@@ -159,13 +166,14 @@ function homeView() {
       </div>
       <div class="brand-strip">
         ${topBrands
-          .map(
-            (b) => `
+          .map((b) => {
+            const thumb = brandThumb(b.id)
+            return `
           <button class="brand-pill" data-brand="${b.id}">
-            <div class="brand-avatar">${b.name.slice(0, 1)}</div>
+            <div class="brand-avatar">${thumb ? `<img src="${thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" />` : b.name.slice(0, 1)}</div>
             <small>${b.name}</small>
-          </button>`,
-          )
+          </button>`
+          })
           .join('')}
       </div>
     </section>
@@ -260,9 +268,10 @@ function brandsView() {
       ${list
         .map((b) => {
           const count = items.filter((i) => i.brand === b.id).length
+          const thumb = brandThumb(b.id)
           return `
             <button class="brand-tile ${b.tag === 'lowkey' ? 'lowkey' : ''}" data-brand="${b.id}">
-              <div class="letter">${b.name.slice(0, 1)}</div>
+              ${thumb ? `<div class="thumb-sm"><img src="${thumb}" alt="" loading="lazy" referrerpolicy="no-referrer" /></div>` : `<div class="letter">${b.name.slice(0, 1)}</div>`}
               <div class="name">${b.name}</div>
               <div class="meta">${count || 'soon'} · ${b.tag}</div>
             </button>`
@@ -475,7 +484,6 @@ function sheetHtml() {
 
   if (!state.sheetItem) return '<div class="sheet" id="sheet"></div>'
   const item = state.sheetItem
-  const c = colors[item.name.length % colors.length]
   return `
     <div class="sheet open" id="sheet">
       <div class="sheet-bg" data-close-sheet></div>
@@ -488,7 +496,7 @@ function sheetHtml() {
           </div>
           <button class="icon-btn" data-close-sheet>✕</button>
         </div>
-        <div class="detail-swatch" style="background:${c}"></div>
+        <div class="detail-swatch"><img src="${itemImg(item)}" alt="" referrerpolicy="no-referrer" /></div>
         <div class="detail-meta">
           <span class="pill">${money(item.price)}</span>
           <span class="pill">${item.agent}</span>
@@ -660,7 +668,7 @@ function render() {
   app.innerHTML = `
     <div class="app-shell">
       <div class="topbar">
-        <div class="brand-mark">Rep<span>Kit</span></div>
+        <div class="brand-mark">rep <span>shit</span></div>
         <div class="top-actions">
           <button class="icon-btn ${state.tab === 'more' ? 'active' : ''}" data-tab="more" title="Wishlist">♥</button>
         </div>
